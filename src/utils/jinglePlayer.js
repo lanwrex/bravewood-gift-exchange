@@ -38,7 +38,7 @@ const JINGLE_BELLS_MELODY = [
 ];
 
 const BEAT_SEC = 0.35;
-const MASTER_VOLUME = 0.032; // Soft, cozy low background volume
+const MASTER_VOLUME = 0.0416; // +30% volume from 0.032 (cozy low background volume)
 
 class JingleMusicPlayer {
   constructor() {
