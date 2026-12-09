@@ -47,8 +47,16 @@ if (!adminEmail || !adminPassword) {
   process.exit(1);
 }
 
-if (adminPassword.length < 8) {
-  console.error("ADMIN_PASSWORD must be at least 8 characters.");
+if (
+  adminPassword.length < 10 ||
+  !/[A-Z]/.test(adminPassword) ||
+  !/[a-z]/.test(adminPassword) ||
+  !/[0-9]/.test(adminPassword) ||
+  !/[^A-Za-z0-9]/.test(adminPassword)
+) {
+  console.error(
+    "ADMIN_PASSWORD must be at least 10 characters and include uppercase, lowercase, a number, and a symbol."
+  );
   process.exit(1);
 }
 

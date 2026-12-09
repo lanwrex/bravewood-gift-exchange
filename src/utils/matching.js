@@ -24,22 +24,36 @@ export function buildForbiddenSet(exclusions = []) {
   return forbidden;
 }
 
+function cryptoRandomInt(maxExclusive) {
+  if (maxExclusive <= 1) return 0;
+  if (typeof globalThis.crypto?.getRandomValues !== "function") {
+    throw new Error("Cryptographically secure random generator is unavailable.");
+  }
+  const arr = new Uint32Array(1);
+  const limit = Math.floor(0x100000000 / maxExclusive) * maxExclusive;
+  let r;
+  do {
+    globalThis.crypto.getRandomValues(arr);
+    r = arr[0];
+  } while (r >= limit);
+  return r % maxExclusive;
+}
+
 function shuffleArray(arr) {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = cryptoRandomInt(i + 1);
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
 }
 
 function createMatchId() {
-  const bytes = new Uint8Array(16);
-  if (typeof globalThis.crypto?.getRandomValues === "function") {
-    globalThis.crypto.getRandomValues(bytes);
-  } else {
-    for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+  if (typeof globalThis.crypto?.getRandomValues !== "function") {
+    throw new Error("Cryptographically secure random generator is unavailable.");
   }
+  const bytes = new Uint8Array(16);
+  globalThis.crypto.getRandomValues(bytes);
   const ts = BigInt(Date.now());
   bytes[0] = Number((ts >> 40n) & 0xffn);
   bytes[1] = Number((ts >> 32n) & 0xffn);

@@ -77,43 +77,37 @@ function renderJingleBellSvg() {
 
 function renderSnowflakes() {
   const flakes = [
-    { left: "2%", size: "24px", dur: "10s", delay: "-1s", drift: "32px", sway: "18px", swayDur: "3.1s", op: "0.9", cls: "xmas-flake-frost", char: "❄" },
-    { left: "6%", size: "18px", dur: "13s", delay: "-7s", drift: "-24px", sway: "14px", swayDur: "3.8s", op: "0.85", cls: "xmas-flake-gold", char: "✦" },
-    { left: "10%", size: "28px", dur: "11.5s", delay: "-3s", drift: "40px", sway: "22px", swayDur: "2.9s", op: "0.92", cls: "xmas-flake-ice", char: "❅" },
-    { left: "15%", size: "20px", dur: "14s", delay: "-9s", drift: "-28px", sway: "16px", swayDur: "3.5s", op: "0.85", cls: "xmas-flake-crimson", char: "✶" },
-    { left: "19%", size: "26px", dur: "9.8s", delay: "-4.5s", drift: "26px", sway: "20px", swayDur: "3.0s", op: "0.9", cls: "xmas-flake-frost", char: "❆" },
-    { left: "24%", size: "22px", dur: "12.2s", delay: "-11s", drift: "-30px", sway: "15px", swayDur: "3.4s", op: "0.88", cls: "xmas-flake-pine", char: "❄" },
-    { left: "28%", size: "19px", dur: "10.6s", delay: "-2s", drift: "34px", sway: "21px", swayDur: "2.7s", op: "0.9", cls: "xmas-flake-gold", char: "★" },
-    { left: "33%", size: "29px", dur: "12.8s", delay: "-6.5s", drift: "-22px", sway: "18px", swayDur: "3.6s", op: "0.92", cls: "xmas-flake-ice", char: "❄" },
-    { left: "38%", size: "21px", dur: "9.4s", delay: "-8s", drift: "28px", sway: "16px", swayDur: "2.8s", op: "0.85", cls: "xmas-flake-frost", char: "❅" },
-    { left: "43%", size: "25px", dur: "13.4s", delay: "-0.8s", drift: "-36px", sway: "24px", swayDur: "3.9s", op: "0.9", cls: "xmas-flake-crimson", char: "❄" },
-    { left: "47%", size: "18px", dur: "11s", delay: "-5.2s", drift: "22px", sway: "14px", swayDur: "3.2s", op: "0.85", cls: "xmas-flake-gold", char: "✦" },
-    { left: "52%", size: "27px", dur: "10.2s", delay: "-9.5s", drift: "-26px", sway: "19px", swayDur: "2.9s", op: "0.92", cls: "xmas-flake-frost", char: "❆" },
-    { left: "56%", size: "22px", dur: "12.6s", delay: "-3.4s", drift: "38px", sway: "17px", swayDur: "3.3s", op: "0.88", cls: "xmas-flake-ice", char: "❄" },
-    { left: "61%", size: "20px", dur: "14.2s", delay: "-12s", drift: "-32px", sway: "20px", swayDur: "4.0s", op: "0.85", cls: "xmas-flake-pine", char: "❅" },
-    { left: "66%", size: "28px", dur: "9.6s", delay: "-1.8s", drift: "24px", sway: "15px", swayDur: "2.6s", op: "0.92", cls: "xmas-flake-frost", char: "❄" },
-    { left: "70%", size: "19px", dur: "11.8s", delay: "-7.4s", drift: "-28px", sway: "22px", swayDur: "3.7s", op: "0.88", cls: "xmas-flake-gold", char: "✶" },
-    { left: "75%", size: "26px", dur: "10.8s", delay: "-4.1s", drift: "30px", sway: "18px", swayDur: "3.0s", op: "0.9", cls: "xmas-flake-ice", char: "❆" },
-    { left: "79%", size: "21px", dur: "13.1s", delay: "-10.2s", drift: "-20px", sway: "16px", swayDur: "3.5s", op: "0.86", cls: "xmas-flake-crimson", char: "❄" },
-    { left: "84%", size: "29px", dur: "10.4s", delay: "-2.7s", drift: "36px", sway: "21px", swayDur: "2.8s", op: "0.92", cls: "xmas-flake-frost", char: "❅" },
-    { left: "88%", size: "18px", dur: "12.4s", delay: "-8.6s", drift: "-26px", sway: "14px", swayDur: "3.6s", op: "0.85", cls: "xmas-flake-gold", char: "✦" },
-    { left: "92%", size: "25px", dur: "9.9s", delay: "-5.8s", drift: "20px", sway: "19px", swayDur: "3.1s", op: "0.9", cls: "xmas-flake-ice", char: "❄" },
-    { left: "96%", size: "22px", dur: "13.6s", delay: "-11.4s", drift: "-34px", sway: "16px", swayDur: "3.8s", op: "0.88", cls: "xmas-flake-pine", char: "❆" },
+    { cls: "xmas-flake-frost", char: "❄" },
+    { cls: "xmas-flake-gold", char: "✦" },
+    { cls: "xmas-flake-ice", char: "❅" },
+    { cls: "xmas-flake-crimson", char: "✶" },
+    { cls: "xmas-flake-frost", char: "❆" },
+    { cls: "xmas-flake-pine", char: "❄" },
+    { cls: "xmas-flake-gold", char: "★" },
+    { cls: "xmas-flake-ice", char: "❄" },
+    { cls: "xmas-flake-frost", char: "❅" },
+    { cls: "xmas-flake-crimson", char: "❄" },
+    { cls: "xmas-flake-gold", char: "✦" },
+    { cls: "xmas-flake-frost", char: "❆" },
+    { cls: "xmas-flake-ice", char: "❄" },
+    { cls: "xmas-flake-pine", char: "❅" },
+    { cls: "xmas-flake-frost", char: "❄" },
+    { cls: "xmas-flake-gold", char: "✶" },
+    { cls: "xmas-flake-ice", char: "❆" },
+    { cls: "xmas-flake-crimson", char: "❄" },
+    { cls: "xmas-flake-frost", char: "❅" },
+    { cls: "xmas-flake-gold", char: "✦" },
+    { cls: "xmas-flake-ice", char: "❄" },
+    { cls: "xmas-flake-pine", char: "❆" },
   ];
 
   return `
     <div class="xmas-snow-overlay" aria-hidden="true">
       ${flakes
         .map(
-          (f) => `
-        <span
-          class="xmas-flake-wrap"
-          style="left:${f.left};animation-duration:${f.dur};animation-delay:${f.delay};--drift:${f.drift};--flake-opacity:${f.op};"
-        >
-          <span
-            class="xmas-flake-glyph ${f.cls}"
-            style="font-size:${f.size};--sway:${f.sway};animation-duration:${f.swayDur};"
-          >${f.char}</span>
+          (f, idx) => `
+        <span class="xmas-flake-wrap xmas-flake-pos-${idx + 1}">
+          <span class="xmas-flake-glyph ${f.cls}">${f.char}</span>
         </span>
       `
         )
@@ -330,7 +324,7 @@ export function renderStaffDashboard(store) {
               <button
                 type="button"
                 data-action="select-staff-dossier"
-                data-staff-id="${s.id}"
+                data-staff-id="${escapeHtml(s.id)}"
                 class="px-3 py-1.5 text-xs font-mono border transition-colors ${
                   me?.id === s.id
                     ? "bg-moss-700 text-white border-moss-700"
@@ -372,7 +366,7 @@ export function renderStaffDashboard(store) {
                               <button
                                 type="button"
                                 data-action="select-staff-dossier"
-                                data-staff-id="${g.id}"
+                                data-staff-id="${escapeHtml(g.id)}"
                                 class="text-left font-medium text-ink-900 hover:text-ember-700 hover:underline focus:outline-none"
                               >
                                 ${escapeHtml(g.fullName)}
@@ -384,7 +378,7 @@ export function renderStaffDashboard(store) {
                               <button
                                 type="button"
                                 data-action="select-staff-dossier"
-                                data-staff-id="${r.id}"
+                                data-staff-id="${escapeHtml(r.id)}"
                                 class="text-left font-medium text-ink-800 hover:text-ember-700 hover:underline focus:outline-none"
                               >
                                 ${escapeHtml(r.fullName)}
@@ -394,7 +388,7 @@ export function renderStaffDashboard(store) {
                             <td class="py-4 px-5 font-mono text-xs text-ink-500">${escapeHtml(r.department)}</td>
                             <td class="py-4 px-5">${renderStatusBadge(m.status)}</td>
                             <td class="py-4 px-5 font-mono text-xs text-ink-500 text-right">
-                              ${m.receivedAt || m.giverMarkedSentAt || "—"}
+                              ${escapeHtml(m.receivedAt || m.giverMarkedSentAt || "—")}
                             </td>
                           </tr>
                         `;
@@ -524,12 +518,12 @@ export function renderStaffDashboard(store) {
                 !givingMatch
                   ? `<span class="font-mono text-xs text-ink-500">Matches will appear here once the Admin uploads the staff roster.</span>`
                   : givingMatch.status === "received"
-                  ? `<span class="font-mono text-xs text-moss-700">✓ Confirmed received by ${escapeHtml(recipient?.fullName)} (${givingMatch.receivedAt})</span>`
+                  ? `<span class="font-mono text-xs text-moss-700">✓ Confirmed received by ${escapeHtml(recipient?.fullName)} (${escapeHtml(givingMatch.receivedAt)})</span>`
                   : givingMatch.status === "sent"
-                  ? `<span class="font-mono text-xs text-ember-700">Marked as sent on ${givingMatch.giverMarkedSentAt} — awaiting confirmation</span>`
+                  ? `<span class="font-mono text-xs text-ember-700">Marked as sent on ${escapeHtml(givingMatch.giverMarkedSentAt)} — awaiting confirmation</span>`
                   : `<button
                       data-action="mark-sent"
-                      data-match-id="${givingMatch.id}"
+                      data-match-id="${escapeHtml(givingMatch.id)}"
                       class="px-5 py-2.5 bg-ember-600 text-white text-sm font-medium hover:bg-ember-700 transition-colors"
                     >
                       Mark Gift as Sent / Dropped Off
@@ -558,9 +552,9 @@ export function renderStaffDashboard(store) {
                 <p class="text-sm text-ink-700 mb-6">
                   ${
                     receivingMatch.status === "received"
-                      ? `You confirmed receipt on <span class="font-mono text-ink-900">${receivingMatch.receivedAt}</span>.`
+                      ? `You confirmed receipt on <span class="font-mono text-ink-900">${escapeHtml(receivingMatch.receivedAt)}</span>.`
                       : receivingMatch.status === "sent"
-                      ? `${escapeHtml(giver.fullName)} marked your gift as sent on <span class="font-mono text-ink-900">${receivingMatch.giverMarkedSentAt}</span>. Confirm once it's in your hands.`
+                      ? `${escapeHtml(giver.fullName)} marked your gift as sent on <span class="font-mono text-ink-900">${escapeHtml(receivingMatch.giverMarkedSentAt)}</span>. Confirm once it's in your hands.`
                       : `Once you receive your gift from ${escapeHtml(giver.fullName)}, confirm below so the office board updates.`
                   }
                 </p>
@@ -577,7 +571,7 @@ export function renderStaffDashboard(store) {
                   ? `<span class="font-mono text-xs font-semibold text-moss-700">✓ Gift Received</span>`
                   : `<button
                       data-action="open-confirm-received"
-                      data-match-id="${receivingMatch.id}"
+                      data-match-id="${escapeHtml(receivingMatch.id)}"
                       class="w-full px-5 py-2.5 bg-moss-600 text-white text-sm font-medium hover:bg-moss-700 transition-colors"
                     >
                       Confirm Gift Received ✓
@@ -629,7 +623,7 @@ export function renderStaffDashboard(store) {
               </p>
               <div class="flex items-center justify-between font-mono text-xs text-ink-500 pt-3 border-t hairline-rule">
                 <span>${escapeHtml(item.receiver?.fullName)} → ${escapeHtml(item.giver?.fullName)}</span>
-                <span>${item.receivedAt}</span>
+                <span>${escapeHtml(item.receivedAt)}</span>
               </div>
             </article>
           `

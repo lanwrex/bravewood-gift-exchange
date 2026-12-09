@@ -16,14 +16,12 @@ export const ROUTES = {
   ADMIN: "/admin",
 };
 
+const ALLOWED_REDIRECTS = new Set([ROUTES.STAFF, ROUTES.HR, ROUTES.ADMIN]);
+
 export function sanitizeRedirect(raw, fallback = ROUTES.ADMIN) {
   if (!raw || typeof raw !== "string") return fallback;
-  const trimmed = raw.trim();
-  if (!trimmed.startsWith("/") || trimmed.startsWith("//")) return fallback;
-  if (trimmed === ROUTES.ADMIN_LOGIN || trimmed === "/login" || trimmed === ROUTES.HR_LOGIN) {
-    return fallback;
-  }
-  return trimmed;
+  const clean = raw.trim().replace(/\/+$/, "") || "/";
+  return ALLOWED_REDIRECTS.has(clean) ? clean : fallback;
 }
 
 export function parseRoute(pathname = "/", search = "") {

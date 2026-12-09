@@ -4,7 +4,7 @@ function renderStaffOptions(sortedStaff, placeholder) {
   return [
     `<option value="">${escapeHtml(placeholder)}</option>`,
     ...sortedStaff.map(
-      (s) => `<option value="${s.id}">${escapeHtml(s.fullName)} (${escapeHtml(s.department)})</option>`
+      (s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.fullName)} (${escapeHtml(s.department)})</option>`
     ),
   ].join("");
 }
@@ -293,7 +293,7 @@ export function renderAdminDashboard(store) {
                                 <button
                                   type="button"
                                   data-action="remove-locked-pair"
-                                  data-rule-id="${lp.id}"
+                                  data-rule-id="${escapeHtml(lp.id)}"
                                   title="Remove locked pairing"
                                   class="px-2 py-1 font-mono text-xs text-ember-700 hover:bg-ember-50"
                                 >
@@ -399,7 +399,7 @@ export function renderAdminDashboard(store) {
                                 <button
                                   type="button"
                                   data-action="remove-exclusion"
-                                  data-rule-id="${ex.id}"
+                                  data-rule-id="${escapeHtml(ex.id)}"
                                   title="Remove exclusion"
                                   class="px-2 py-1 font-mono text-xs text-ember-700 hover:bg-ember-50"
                                 >
@@ -485,7 +485,7 @@ export function renderAdminDashboard(store) {
                                 </div>
                                 <div class="font-mono text-[11px] text-ink-500 mt-0.5">
                                   ${escapeHtml(g.department)} → ${escapeHtml(r.department)}
-                                  ${m.lastRemindedAt ? ` • Reminded ${m.lastRemindedAt}` : ""}
+                                  ${m.lastRemindedAt ? ` • Reminded ${escapeHtml(m.lastRemindedAt)}` : ""}
                                 </div>
                               </td>
                               <td class="py-3.5 px-4">${renderStatusBadge(m.status)}</td>
@@ -494,7 +494,7 @@ export function renderAdminDashboard(store) {
                                   m.status !== "received"
                                     ? `<button
                                         data-action="nudge-one"
-                                        data-match-id="${m.id}"
+                                        data-match-id="${escapeHtml(m.id)}"
                                         class="px-2 py-1 font-mono text-xs border border-ink-300 text-ink-700 hover:border-ink-900"
                                       >Nudge</button>`
                                     : ""
@@ -503,7 +503,7 @@ export function renderAdminDashboard(store) {
                                   m.status === "pending"
                                     ? `<button
                                         data-action="override-status"
-                                        data-match-id="${m.id}"
+                                        data-match-id="${escapeHtml(m.id)}"
                                         data-status="sent"
                                         class="px-2 py-1 font-mono text-xs border border-ember-300 bg-ember-50 text-ember-800 hover:bg-ember-100"
                                       >Mark Sent</button>`
@@ -513,7 +513,7 @@ export function renderAdminDashboard(store) {
                                   m.status !== "received"
                                     ? `<button
                                         data-action="override-status"
-                                        data-match-id="${m.id}"
+                                        data-match-id="${escapeHtml(m.id)}"
                                         data-status="received"
                                         class="px-2 py-1 font-mono text-xs border border-moss-200 bg-moss-50 text-moss-700 hover:bg-moss-100"
                                       >Mark Received</button>`
@@ -523,7 +523,7 @@ export function renderAdminDashboard(store) {
                                   m.status !== "pending"
                                     ? `<button
                                         data-action="override-status"
-                                        data-match-id="${m.id}"
+                                        data-match-id="${escapeHtml(m.id)}"
                                         data-status="pending"
                                         class="px-2 py-1 font-mono text-xs border border-ink-300 text-ink-700 hover:border-ink-900"
                                       >Revert</button>`
@@ -570,7 +570,7 @@ export function renderAdminDashboard(store) {
                 (entry) => `
               <li class="border-l-2 border-ink-300 pl-3">
                 <p class="text-sm text-ink-800">${escapeHtml(entry.action)}</p>
-                <p class="font-mono text-[11px] text-ink-500 mt-0.5">${escapeHtml(entry.actor)} • ${entry.timestamp}</p>
+                <p class="font-mono text-[11px] text-ink-500 mt-0.5">${escapeHtml(entry.actor)} • ${escapeHtml(entry.timestamp)}</p>
               </li>
             `
               )

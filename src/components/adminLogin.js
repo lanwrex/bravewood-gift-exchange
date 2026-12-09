@@ -27,7 +27,7 @@ export function renderPortalLogin(store, portal = "admin") {
             : ""
         }
 
-        <form id="admin-login-form" data-portal="${portal}" class="space-y-4">
+        <form id="admin-login-form" data-portal="${escapeHtml(portal)}" class="space-y-4">
           <div>
             <label
               for="admin-login-email"

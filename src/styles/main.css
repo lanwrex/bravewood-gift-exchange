@@ -269,6 +269,52 @@
   color: #3a4f2f;
 }
 
+/* Externalized snowflake positions & timings (enables strict CSP without style-src 'unsafe-inline') */
+.xmas-flake-pos-1  { left: 2%;  animation-duration: 10s;   animation-delay: -1s;    --drift: 32px;  --flake-opacity: 0.9;  }
+.xmas-flake-pos-1  > .xmas-flake-glyph { font-size: 24px; --sway: 18px; animation-duration: 3.1s; }
+.xmas-flake-pos-2  { left: 6%;  animation-duration: 13s;   animation-delay: -7s;    --drift: -24px; --flake-opacity: 0.85; }
+.xmas-flake-pos-2  > .xmas-flake-glyph { font-size: 18px; --sway: 14px; animation-duration: 3.8s; }
+.xmas-flake-pos-3  { left: 10%; animation-duration: 11.5s; animation-delay: -3s;    --drift: 40px;  --flake-opacity: 0.92; }
+.xmas-flake-pos-3  > .xmas-flake-glyph { font-size: 28px; --sway: 22px; animation-duration: 2.9s; }
+.xmas-flake-pos-4  { left: 15%; animation-duration: 14s;   animation-delay: -9s;    --drift: -28px; --flake-opacity: 0.85; }
+.xmas-flake-pos-4  > .xmas-flake-glyph { font-size: 20px; --sway: 16px; animation-duration: 3.5s; }
+.xmas-flake-pos-5  { left: 19%; animation-duration: 9.8s;  animation-delay: -4.5s;  --drift: 26px;  --flake-opacity: 0.9;  }
+.xmas-flake-pos-5  > .xmas-flake-glyph { font-size: 26px; --sway: 20px; animation-duration: 3.0s; }
+.xmas-flake-pos-6  { left: 24%; animation-duration: 12.2s; animation-delay: -11s;   --drift: -30px; --flake-opacity: 0.88; }
+.xmas-flake-pos-6  > .xmas-flake-glyph { font-size: 22px; --sway: 15px; animation-duration: 3.4s; }
+.xmas-flake-pos-7  { left: 28%; animation-duration: 10.6s; animation-delay: -2s;    --drift: 34px;  --flake-opacity: 0.9;  }
+.xmas-flake-pos-7  > .xmas-flake-glyph { font-size: 19px; --sway: 21px; animation-duration: 2.7s; }
+.xmas-flake-pos-8  { left: 33%; animation-duration: 12.8s; animation-delay: -6.5s;  --drift: -22px; --flake-opacity: 0.92; }
+.xmas-flake-pos-8  > .xmas-flake-glyph { font-size: 29px; --sway: 18px; animation-duration: 3.6s; }
+.xmas-flake-pos-9  { left: 38%; animation-duration: 9.4s;  animation-delay: -8s;    --drift: 28px;  --flake-opacity: 0.85; }
+.xmas-flake-pos-9  > .xmas-flake-glyph { font-size: 21px; --sway: 16px; animation-duration: 2.8s; }
+.xmas-flake-pos-10 { left: 43%; animation-duration: 13.4s; animation-delay: -0.8s;  --drift: -36px; --flake-opacity: 0.9;  }
+.xmas-flake-pos-10 > .xmas-flake-glyph { font-size: 25px; --sway: 24px; animation-duration: 3.9s; }
+.xmas-flake-pos-11 { left: 47%; animation-duration: 11s;   animation-delay: -5.2s;  --drift: 22px;  --flake-opacity: 0.85; }
+.xmas-flake-pos-11 > .xmas-flake-glyph { font-size: 18px; --sway: 14px; animation-duration: 3.2s; }
+.xmas-flake-pos-12 { left: 52%; animation-duration: 10.2s; animation-delay: -9.5s;  --drift: -26px; --flake-opacity: 0.92; }
+.xmas-flake-pos-12 > .xmas-flake-glyph { font-size: 27px; --sway: 19px; animation-duration: 2.9s; }
+.xmas-flake-pos-13 { left: 56%; animation-duration: 12.6s; animation-delay: -3.4s;  --drift: 38px;  --flake-opacity: 0.88; }
+.xmas-flake-pos-13 > .xmas-flake-glyph { font-size: 22px; --sway: 17px; animation-duration: 3.3s; }
+.xmas-flake-pos-14 { left: 61%; animation-duration: 14.2s; animation-delay: -12s;   --drift: -32px; --flake-opacity: 0.85; }
+.xmas-flake-pos-14 > .xmas-flake-glyph { font-size: 20px; --sway: 20px; animation-duration: 4.0s; }
+.xmas-flake-pos-15 { left: 66%; animation-duration: 9.6s;  animation-delay: -1.8s;  --drift: 24px;  --flake-opacity: 0.92; }
+.xmas-flake-pos-15 > .xmas-flake-glyph { font-size: 28px; --sway: 15px; animation-duration: 2.6s; }
+.xmas-flake-pos-16 { left: 70%; animation-duration: 11.8s; animation-delay: -7.4s;  --drift: -28px; --flake-opacity: 0.88; }
+.xmas-flake-pos-16 > .xmas-flake-glyph { font-size: 19px; --sway: 22px; animation-duration: 3.7s; }
+.xmas-flake-pos-17 { left: 75%; animation-duration: 10.8s; animation-delay: -4.1s;  --drift: 30px;  --flake-opacity: 0.9;  }
+.xmas-flake-pos-17 > .xmas-flake-glyph { font-size: 26px; --sway: 18px; animation-duration: 3.0s; }
+.xmas-flake-pos-18 { left: 79%; animation-duration: 13.1s; animation-delay: -10.2s; --drift: -20px; --flake-opacity: 0.86; }
+.xmas-flake-pos-18 > .xmas-flake-glyph { font-size: 21px; --sway: 16px; animation-duration: 3.5s; }
+.xmas-flake-pos-19 { left: 84%; animation-duration: 10.4s; animation-delay: -2.7s;  --drift: 36px;  --flake-opacity: 0.92; }
+.xmas-flake-pos-19 > .xmas-flake-glyph { font-size: 29px; --sway: 21px; animation-duration: 2.8s; }
+.xmas-flake-pos-20 { left: 88%; animation-duration: 12.4s; animation-delay: -8.6s;  --drift: -26px; --flake-opacity: 0.85; }
+.xmas-flake-pos-20 > .xmas-flake-glyph { font-size: 18px; --sway: 14px; animation-duration: 3.6s; }
+.xmas-flake-pos-21 { left: 92%; animation-duration: 9.9s;  animation-delay: -5.8s;  --drift: 20px;  --flake-opacity: 0.9;  }
+.xmas-flake-pos-21 > .xmas-flake-glyph { font-size: 25px; --sway: 19px; animation-duration: 3.1s; }
+.xmas-flake-pos-22 { left: 96%; animation-duration: 13.6s; animation-delay: -11.4s; --drift: -34px; --flake-opacity: 0.88; }
+.xmas-flake-pos-22 > .xmas-flake-glyph { font-size: 22px; --sway: 16px; animation-duration: 3.8s; }
+
 @keyframes xmas-fall-full {
   0% {
     transform: translate3d(0, -8vh, 0);

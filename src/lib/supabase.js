@@ -19,6 +19,7 @@ export const supabase = isSupabaseConfigured
   ? createClient(supabaseUrl, supabasePublicKey, {
       auth: {
         persistSession: true,
+        storage: typeof window !== "undefined" ? window.sessionStorage : undefined,
         autoRefreshToken: true,
         detectSessionInUrl: false,
       },
@@ -29,12 +30,11 @@ export const supabase = isSupabaseConfigured
  * Generates an RFC 9562 time-ordered UUIDv7 for sequential B-tree index locality.
  */
 export function newUuid() {
-  const bytes = new Uint8Array(16);
-  if (typeof globalThis.crypto?.getRandomValues === "function") {
-    globalThis.crypto.getRandomValues(bytes);
-  } else {
-    for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+  if (typeof globalThis.crypto?.getRandomValues !== "function") {
+    throw new Error("Cryptographically secure random generator is unavailable.");
   }
+  const bytes = new Uint8Array(16);
+  globalThis.crypto.getRandomValues(bytes);
 
   const ts = BigInt(Date.now());
   bytes[0] = Number((ts >> 40n) & 0xffn);
@@ -226,6 +226,8 @@ export async function changeAdminPassword(email, currentPassword, newPassword) {
   if (updErr) {
     throw new Error(updErr.message || "Could not update admin password.");
   }
+  // Revoke any other active Admin sessions after password rotation
+  await supabase.auth.signOut({ scope: "others" }).catch(() => {});
 }
 
 // ============================================================================
@@ -326,7 +328,13 @@ export async function fetchAuditLogsPage(eventId, cursor = null, pageSize = 50) 
     .order("id", { ascending: false })
     .limit(pageSize);
 
+  const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+
   if (cursor?.createdAt && cursor?.id) {
+    if (!ISO_RE.test(String(cursor.createdAt)) || !UUID_RE.test(String(cursor.id))) {
+      throw new Error("Invalid pagination cursor.");
+    }
     query = query.or(
       `created_at.lt.${cursor.createdAt},and(created_at.eq.${cursor.createdAt},id.lt.${cursor.id})`
     );
@@ -469,26 +477,18 @@ export async function dbRemoveStaffAndStitch(eventId, staffId, nextMatches) {
   if (error) throw error;
 }
 
-export async function dbUpdateMatchStatus(
-  matchId,
-  { status, giverMarkedSentAtIso, receivedAtIso, auditAction = null }
-) {
+export async function dbUpdateMatchStatus(matchId, { status }) {
   const { error } = await supabase.rpc("console_update_match_status", {
     p_match_id: matchId,
     p_status: status,
-    p_sent_at: giverMarkedSentAtIso || null,
-    p_received_at: receivedAtIso || null,
-    p_audit_action: auditAction,
   });
   if (error) throw error;
 }
 
-export async function dbNudgeMatches(matchIds, remindedAtIso, auditAction = null) {
+export async function dbNudgeMatches(matchIds) {
   if (!matchIds.length) return;
   const { error } = await supabase.rpc("console_nudge_matches", {
     p_match_ids: matchIds,
-    p_reminded_at: remindedAtIso,
-    p_audit_action: auditAction,
   });
   if (error) throw error;
 }

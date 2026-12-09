@@ -54,6 +54,28 @@ function validateStrongPassword(password) {
   return null;
 }
 
+const SAFE_USER_ERROR_PATTERNS = [
+  /already exists/i,
+  /minimum 3 participants/i,
+  /violating a matching rule/i,
+  /full name is required/i,
+  /staff member not found/i,
+  /maximum allowed size/i,
+  /current password is incorrect/i,
+  /cannot stitch dropout/i,
+];
+
+function toSafeErrorMessage(err, fallback = "Operation failed. Please try again.") {
+  if (import.meta.env?.DEV) {
+    console.error("[Bravewood Exchange Error]", err);
+  }
+  const msg = typeof err?.message === "string" ? err.message.trim() : "";
+  if (msg && SAFE_USER_ERROR_PATTERNS.some((re) => re.test(msg))) {
+    return msg;
+  }
+  return fallback;
+}
+
 const INITIAL_STAFF = [
   { id: "s1", fullName: "Lanre Balogun", department: "Operations", workMode: "onsite", wishlistNotes: "Pour-over coffee beans, leather notebook, or a clean desk mat. No mugs please." },
   { id: "s2", fullName: "Vincent Adeyemi", department: "Product", workMode: "onsite", wishlistNotes: "Scented candles (woody/amber), USB-C tech pouch, or minimalist desk lamp." },
@@ -343,7 +365,7 @@ export const store = {
         this.auditLogs = [];
       }
     } catch (err) {
-      this.loadError = err.message || "Could not connect to Supabase database.";
+      this.loadError = toSafeErrorMessage(err, "Could not connect to the database. Please try again shortly.");
     } finally {
       this.isLoading = false;
       this.applyRouteResolution(pathname, search, { replaceHistory: true });
@@ -368,7 +390,7 @@ export const store = {
       }
       this.notify();
     } catch (err) {
-      this.setToast(`Sync failed: ${err.message}`);
+      this.setToast(toSafeErrorMessage(err, "Could not refresh latest exchange data."));
     }
   },
 
@@ -563,7 +585,7 @@ export const store = {
       return true;
     } catch (err) {
       this.auth.busy = false;
-      this.setToast(err.message || "Failed to update password.");
+      this.setToast(toSafeErrorMessage(err, "Failed to update password."));
       return false;
     }
   },
@@ -646,7 +668,7 @@ export const store = {
         await dbMarkGiftSent(matchId);
       } catch (err) {
         this.isSyncing = false;
-        this.setToast(`Could not update status: ${err.message}`);
+        this.setToast(toSafeErrorMessage(err, "Could not update gift status. Please try again."));
         return;
       } finally {
         this.isSyncing = false;
@@ -676,7 +698,7 @@ export const store = {
         await dbConfirmReceived(matchId, cleanNote);
       } catch (err) {
         this.isSyncing = false;
-        this.setToast(`Could not confirm receipt: ${err.message}`);
+        this.setToast(toSafeErrorMessage(err, "Could not confirm receipt. Please try again."));
         return;
       } finally {
         this.isSyncing = false;
@@ -781,7 +803,7 @@ export const store = {
         await dbInsertLockedPair(this.event.id, newRule);
       } catch (err) {
         this.isSyncing = false;
-        this.setToast(`Database error: ${err.message}`);
+        this.setToast(toSafeErrorMessage(err, "Could not save changes. Please try again."));
         return;
       } finally {
         this.isSyncing = false;
@@ -806,7 +828,7 @@ export const store = {
         await dbDeleteLockedPair(ruleId);
       } catch (err) {
         this.isSyncing = false;
-        this.setToast(`Database error: ${err.message}`);
+        this.setToast(toSafeErrorMessage(err, "Could not save changes. Please try again."));
         return;
       } finally {
         this.isSyncing = false;
@@ -894,7 +916,7 @@ export const store = {
           await dbUpdateExclusionMutual(existingSamePair.id, true);
         } catch (err) {
           this.isSyncing = false;
-          this.setToast(`Database error: ${err.message}`);
+          this.setToast(toSafeErrorMessage(err, "Could not save changes. Please try again."));
           return;
         } finally {
           this.isSyncing = false;
@@ -930,7 +952,7 @@ export const store = {
         await dbInsertExclusion(this.event.id, newRule);
       } catch (err) {
         this.isSyncing = false;
-        this.setToast(`Database error: ${err.message}`);
+        this.setToast(toSafeErrorMessage(err, "Could not save changes. Please try again."));
         return;
       } finally {
         this.isSyncing = false;
@@ -958,7 +980,7 @@ export const store = {
         await dbDeleteExclusion(ruleId);
       } catch (err) {
         this.isSyncing = false;
-        this.setToast(`Database error: ${err.message}`);
+        this.setToast(toSafeErrorMessage(err, "Could not save changes. Please try again."));
         return;
       } finally {
         this.isSyncing = false;
@@ -988,7 +1010,7 @@ export const store = {
         await dbSetMatchingLocked(this.event.id, nextLocked);
       } catch (err) {
         this.isSyncing = false;
-        this.setToast(`Database error: ${err.message}`);
+        this.setToast(toSafeErrorMessage(err, "Could not save changes. Please try again."));
         return;
       } finally {
         this.isSyncing = false;
@@ -1020,7 +1042,7 @@ export const store = {
         await dbReplaceMatches(this.event.id, nextMatches);
       } catch (err) {
         this.isSyncing = false;
-        this.setToast(`Database error: ${err.message}`);
+        this.setToast(toSafeErrorMessage(err, "Could not save changes. Please try again."));
         return;
       } finally {
         this.isSyncing = false;
@@ -1055,7 +1077,7 @@ export const store = {
         await dbReplaceMatches(this.event.id, nextMatches);
       } catch (err) {
         this.isSyncing = false;
-        this.setToast(`Database error: ${err.message}`);
+        this.setToast(toSafeErrorMessage(err, "Could not save changes. Please try again."));
         return;
       } finally {
         this.isSyncing = false;
@@ -1107,15 +1129,10 @@ export const store = {
       try {
         this.isSyncing = true;
         this.notify();
-        await dbUpdateMatchStatus(matchId, {
-          status: nextStatus,
-          giverMarkedSentAtIso: nextSentIso,
-          receivedAtIso: nextReceivedIso,
-          auditAction: actionMessage,
-        });
+        await dbUpdateMatchStatus(matchId, { status: nextStatus });
       } catch (err) {
         this.isSyncing = false;
-        this.setToast(`Database error: ${err.message}`);
+        this.setToast(toSafeErrorMessage(err, "Could not save changes. Please try again."));
         return;
       } finally {
         this.isSyncing = false;
@@ -1152,10 +1169,10 @@ export const store = {
       try {
         this.isSyncing = true;
         this.notify();
-        await dbNudgeMatches([matchId], nowIso, actionMessage);
+        await dbNudgeMatches([matchId]);
       } catch (err) {
         this.isSyncing = false;
-        this.setToast(`Database error: ${err.message}`);
+        this.setToast(toSafeErrorMessage(err, "Could not save changes. Please try again."));
         return;
       } finally {
         this.isSyncing = false;
@@ -1190,14 +1207,10 @@ export const store = {
       try {
         this.isSyncing = true;
         this.notify();
-        await dbNudgeMatches(
-          pending.map((m) => m.id),
-          nowIso,
-          actionMessage
-        );
+        await dbNudgeMatches(pending.map((m) => m.id));
       } catch (err) {
         this.isSyncing = false;
-        this.setToast(`Database error: ${err.message}`);
+        this.setToast(toSafeErrorMessage(err, "Could not save changes. Please try again."));
         return;
       } finally {
         this.isSyncing = false;
@@ -1223,7 +1236,10 @@ export const store = {
 
   async addSingleStaff({ fullName, department, workMode = "onsite", wishlistNotes = "" }) {
     if (!this.requireConsoleAccess()) return;
-    const cleanName = (fullName || "").trim();
+    const cleanName = String(fullName || "")
+      .replace(/[\u0000-\u001F\u007F]/g, " ")
+      .trim()
+      .slice(0, 120);
     if (!cleanName) {
       this.setToast("Full name is required.");
       return;
@@ -1233,12 +1249,21 @@ export const store = {
       return;
     }
 
+    const cleanDept =
+      String(department || "")
+        .replace(/[\u0000-\u001F\u007F]/g, " ")
+        .trim()
+        .slice(0, 100) || "General";
+
     const newMember = {
       id: newUuid(),
       fullName: cleanName,
-      department: (department || "").trim() || "General",
-      workMode,
-      wishlistNotes: (wishlistNotes || "").trim(),
+      department: cleanDept,
+      workMode: workMode === "remote" ? "remote" : "onsite",
+      wishlistNotes: String(wishlistNotes || "")
+        .replace(/[\u0000-\u001F\u007F]/g, " ")
+        .trim()
+        .slice(0, 500),
     };
 
     if (this.storageMode === "supabase") {
@@ -1248,7 +1273,7 @@ export const store = {
         await this.refreshFromSupabase();
       } catch (err) {
         this.isSyncing = false;
-        this.setToast(`Database error: ${err.message}`);
+        this.setToast(toSafeErrorMessage(err, "Could not save changes. Please try again."));
         return;
       } finally {
         this.isSyncing = false;
@@ -1304,7 +1329,7 @@ export const store = {
         await this.refreshFromSupabase();
       } catch (err) {
         this.isSyncing = false;
-        this.setToast(`Database error: ${err.message}`);
+        this.setToast(toSafeErrorMessage(err, "Could not save changes. Please try again."));
         return;
       } finally {
         this.isSyncing = false;
@@ -1377,7 +1402,7 @@ export const store = {
           await dbReplaceRoster(this.event.id, nextStaff, nextMatches, true);
         } catch (err) {
           this.isSyncing = false;
-          this.setToast(`Database error: ${err.message}`);
+          this.setToast(toSafeErrorMessage(err, "Could not save changes. Please try again."));
           return;
         } finally {
           this.isSyncing = false;
@@ -1437,7 +1462,7 @@ export const store = {
           }
         } catch (err) {
           this.isSyncing = false;
-          this.setToast(`Database error: ${err.message}`);
+          this.setToast(toSafeErrorMessage(err, "Could not save changes. Please try again."));
           return;
         } finally {
           this.isSyncing = false;
