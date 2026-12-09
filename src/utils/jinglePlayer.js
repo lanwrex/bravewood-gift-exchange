@@ -123,6 +123,8 @@ export const CHRISTMAS_PLAYLIST = [
 ];
 
 const MASTER_VOLUME = 0.0666; // +60% volume from 0.0416
+const SONG_DURATION_SEC = 60; // Play each song for 1 minute before advancing
+const SONG_TRANSITION_GAP_MS = 1000;
 
 class JingleMusicPlayer {
   constructor() {
@@ -132,6 +134,7 @@ class JingleMusicPlayer {
     this.isPlaying = false;
     this.songIndex = 0;
     this.stepIndex = 0;
+    this.songElapsedSec = 0;
     this.timer = null;
     this.listeners = new Set();
     this._unlockBound = false;
@@ -218,11 +221,22 @@ class JingleMusicPlayer {
       this.playNote(NOTE_FREQ[noteName], durationSec);
     }
 
+    this.songElapsedSec += durationSec;
     this.stepIndex += 1;
-    if (this.stepIndex >= song.notes.length) {
+
+    if (this.songElapsedSec >= SONG_DURATION_SEC) {
+      this.songElapsedSec = 0;
       this.stepIndex = 0;
       this.songIndex = (this.songIndex + 1) % CHRISTMAS_PLAYLIST.length;
       this.emit();
+      const gapMs = durationSec * 1000 + (noteName ? SONG_TRANSITION_GAP_MS : 0);
+      this.timer = setTimeout(() => this.scheduleNext(), gapMs);
+      return;
+    }
+
+    if (this.stepIndex >= song.notes.length) {
+      // Loop current song until its 1-minute duration completes
+      this.stepIndex = 0;
     }
 
     this.timer = setTimeout(() => this.scheduleNext(), durationSec * 1000);
