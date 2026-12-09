@@ -33,15 +33,11 @@ export function renderModal(store, csvPreviewRows = []) {
 
   if (store.modal === "add-staff") {
     return wrapModal(
-      store.event.matchingLocked ? "Add & Splice Late Joiner" : "Add Staff Member",
+      "Add Staff Member",
       `
       <form id="add-staff-form" class="space-y-4">
         <p class="text-xs text-ink-600 bg-ink-50 p-3 border border-ink-200">
-          ${
-            store.event.matchingLocked
-              ? "Matches are locked. Adding a colleague will safely splice them into an existing pending link without reshuffling the office."
-              : "Matches are unlocked. Adding a colleague will regenerate the circular chain."
-          }
+          Adding a colleague safely splices them into the exchange chain without reshuffling everyone else.
         </p>
         <div>
           <label class="block font-mono text-xs uppercase tracking-eyebrow text-ink-600 mb-1">Full Name *</label>
@@ -81,7 +77,7 @@ export function renderModal(store, csvPreviewRows = []) {
       `
       <form id="remove-staff-form" class="space-y-4">
         <p class="text-xs text-ink-600 bg-ember-50 p-3 border border-ember-200">
-          Removing a staff member deletes them from the database, clears any locked/exclusion rules referencing them, and safely stitches their giver directly to their receiver without reshuffling everyone else.
+          Removing a staff member deletes them from the exchange and safely stitches their giver directly to their receiver without reshuffling everyone else.
         </p>
 
         <div>

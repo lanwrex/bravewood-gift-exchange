@@ -9,6 +9,14 @@ export function renderHrDashboard(store) {
   const unreceivedCount = total - receivedCount;
   const pct = total ? Math.round((receivedCount / total) * 100) : 0;
 
+  const staffQuery = (store.filters.hrStaffSearch || "").trim().toLowerCase();
+  const filteredStaff = [...store.staff]
+    .sort((a, b) => a.fullName.localeCompare(b.fullName))
+    .filter((s) => {
+      if (!staffQuery) return true;
+      return `${s.fullName} ${s.department}`.toLowerCase().includes(staffQuery);
+    });
+
   const searchLower = store.filters.adminSearch.trim().toLowerCase();
   const filtered = store.matches.filter((m) => {
     const g = staffMap.get(m.giverId);
@@ -66,6 +74,18 @@ export function renderHrDashboard(store) {
 
         <div class="flex flex-wrap items-center gap-2.5">
           <button
+            data-action="open-add-staff"
+            class="px-4 py-2.5 bg-ink-900 text-ink-50 text-sm font-medium hover:bg-ink-700 transition-colors"
+          >
+            + Add Staff
+          </button>
+          <button
+            data-action="open-remove-staff"
+            class="px-4 py-2.5 border border-ember-300 bg-white text-ember-800 text-sm font-medium hover:bg-ember-50 transition-colors"
+          >
+            − Remove Staff
+          </button>
+          <button
             data-action="nudge-all"
             class="px-4 py-2.5 border border-ember-300 bg-ember-50 text-ember-800 text-sm font-medium hover:bg-ember-100 transition-colors"
           >
@@ -99,6 +119,68 @@ export function renderHrDashboard(store) {
         <div class="bg-white border border-ink-200 p-6">
           <p class="font-mono text-xs uppercase tracking-eyebrow text-ink-500">Still Pending</p>
           <p class="font-display text-4xl font-semibold text-ink-800 mt-2">${pendingOnlyCount}</p>
+        </div>
+      </div>
+
+      <!-- STAFF LIST & MANAGEMENT -->
+      <div class="pb-10 mb-8 border-b hairline-rule">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-eyebrow text-ink-500">Staff Roster</p>
+            <h2 class="font-display text-2xl font-semibold text-ink-900 mt-0.5">
+              Enrolled Staff List <span class="font-mono text-sm font-normal text-ink-500">(${store.staff.length})</span>
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input
+              type="search"
+              id="hr-staff-search-input"
+              value="${escapeHtml(store.filters.hrStaffSearch || "")}"
+              placeholder="Search staff name or dept..."
+              class="w-52 sm:w-64 px-3 py-1.5 bg-white border border-ink-300 text-sm focus:outline-none focus:border-ink-900"
+            />
+          </div>
+        </div>
+
+        <div class="bg-white border border-ink-200 max-h-80 overflow-y-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="sticky top-0 z-10">
+              <tr class="border-b hairline-rule bg-ink-50 font-mono text-[11px] uppercase tracking-eyebrow text-ink-500">
+                <th class="py-2.5 px-4 w-12">#</th>
+                <th class="py-2.5 px-4">Full Name</th>
+                <th class="py-2.5 px-4">Department</th>
+                <th class="py-2.5 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-ink-100 text-sm">
+              ${
+                filteredStaff.length
+                  ? filteredStaff
+                      .map(
+                        (s, idx) => `
+                        <tr class="hover:bg-ink-50">
+                          <td class="py-2.5 px-4 font-mono text-xs text-ink-400">${idx + 1}</td>
+                          <td class="py-2.5 px-4 font-medium text-ink-900">${escapeHtml(s.fullName)}</td>
+                          <td class="py-2.5 px-4 font-mono text-xs text-ink-600">${escapeHtml(s.department)}</td>
+                          <td class="py-2.5 px-4 text-right whitespace-nowrap">
+                            <button
+                              type="button"
+                              data-action="open-remove-staff"
+                              data-staff-id="${escapeHtml(s.id)}"
+                              class="px-2.5 py-1 font-mono text-xs border border-ember-200 text-ember-700 hover:bg-ember-50 transition-colors"
+                            >
+                              Remove
+                            </button>
+                          </td>
+                        </tr>
+                      `
+                      )
+                      .join("")
+                  : `<tr><td colspan="4" class="py-8 px-4 text-center font-mono text-xs text-ink-500">No staff match your search.</td></tr>`
+              }
+            </tbody>
+          </table>
         </div>
       </div>
 
@@ -151,7 +233,7 @@ export function renderHrDashboard(store) {
                               </div>
                               <div class="font-mono text-[11px] text-ink-500 mt-0.5">
                                 ${escapeHtml(g.department)} → ${escapeHtml(r.department)}
-                                ${m.lastRemindedAt ? ` • Reminded ${m.lastRemindedAt}` : ""}
+                                ${m.lastRemindedAt ? ` • Reminded ${escapeHtml(m.lastRemindedAt)}` : ""}
                               </div>
                             </td>
                             <td class="py-3.5 px-4">${renderStatusBadge(m.status)}</td>
@@ -160,7 +242,7 @@ export function renderHrDashboard(store) {
                                 m.status !== "received"
                                   ? `<button
                                       data-action="nudge-one"
-                                      data-match-id="${m.id}"
+                                      data-match-id="${escapeHtml(m.id)}"
                                       class="px-2 py-1 font-mono text-xs border border-ink-300 text-ink-700 hover:border-ink-900"
                                     >Nudge</button>`
                                   : ""
@@ -169,7 +251,7 @@ export function renderHrDashboard(store) {
                                 m.status === "pending"
                                   ? `<button
                                       data-action="override-status"
-                                      data-match-id="${m.id}"
+                                      data-match-id="${escapeHtml(m.id)}"
                                       data-status="sent"
                                       class="px-2 py-1 font-mono text-xs border border-ember-300 bg-ember-50 text-ember-800 hover:bg-ember-100"
                                     >Mark Sent</button>`
@@ -179,7 +261,7 @@ export function renderHrDashboard(store) {
                                 m.status !== "received"
                                   ? `<button
                                       data-action="override-status"
-                                      data-match-id="${m.id}"
+                                      data-match-id="${escapeHtml(m.id)}"
                                       data-status="received"
                                       class="px-2 py-1 font-mono text-xs border border-moss-200 bg-moss-50 text-moss-700 hover:bg-moss-100"
                                     >Mark Received</button>`
@@ -189,7 +271,7 @@ export function renderHrDashboard(store) {
                                 m.status !== "pending"
                                   ? `<button
                                       data-action="override-status"
-                                      data-match-id="${m.id}"
+                                      data-match-id="${escapeHtml(m.id)}"
                                       data-status="pending"
                                       class="px-2 py-1 font-mono text-xs border border-ink-300 text-ink-700 hover:border-ink-900"
                                     >Revert</button>`

@@ -21,7 +21,8 @@ import {
   dbReplaceMatches,
   dbReplaceRoster,
   dbInsertStaffBatch,
-  dbRemoveStaffAndStitch,
+  dbConsoleAddStaff,
+  dbConsoleRemoveStaff,
   dbUpdateMatchStatus,
   dbNudgeMatches,
   dbInsertLockedPair,
@@ -140,6 +141,7 @@ export const store = {
     staffPage: 1,
     adminSearch: "",
     adminStatus: "all",
+    hrStaffSearch: "",
   },
   auditLogs: [
     { id: "log-1", timestamp: "Dec 7, 10:00 AM", actor: "Admin", action: "Published & locked initial 8-staff circular matches." },
@@ -613,8 +615,10 @@ export const store = {
   },
 
   openModal(name, payload = null) {
-    const adminModals = ["upload-csv", "add-staff", "remove-staff", "change-password"];
-    if (adminModals.includes(name) && !this.requireAdmin()) return;
+    const adminOnlyModals = ["upload-csv", "change-password"];
+    const consoleModals = ["add-staff", "remove-staff"];
+    if (adminOnlyModals.includes(name) && !this.requireAdmin()) return;
+    if (consoleModals.includes(name) && !this.requireConsoleAccess()) return;
     if (name === "remove-staff") {
       this.pendingRemoveStaffId = typeof payload === "string" ? payload : "";
     }
@@ -1218,7 +1222,7 @@ export const store = {
   },
 
   async addSingleStaff({ fullName, department, workMode = "onsite", wishlistNotes = "" }) {
-    if (!this.requireAdmin()) return;
+    if (!this.requireConsoleAccess()) return;
     const cleanName = (fullName || "").trim();
     if (!cleanName) {
       this.setToast("Full name is required.");
@@ -1236,6 +1240,23 @@ export const store = {
       workMode,
       wishlistNotes: (wishlistNotes || "").trim(),
     };
+
+    if (this.storageMode === "supabase") {
+      try {
+        this.isSyncing = true;
+        await dbConsoleAddStaff(this.event.id, newMember);
+        await this.refreshFromSupabase();
+      } catch (err) {
+        this.isSyncing = false;
+        this.setToast(`Database error: ${err.message}`);
+        return;
+      } finally {
+        this.isSyncing = false;
+      }
+      this.closeModal();
+      this.setToast(`${newMember.fullName} added to the exchange.`);
+      return;
+    }
 
     const nextStaff = [...this.staff, newMember];
     let nextMatches = this.matches.map((m) => ({ ...m }));
@@ -1259,23 +1280,6 @@ export const store = {
       }
     }
 
-    if (this.storageMode === "supabase") {
-      try {
-        this.isSyncing = true;
-        this.notify();
-        await dbInsertStaffBatch(this.event.id, [newMember]);
-        if (nextMatches.length > 0) {
-          await dbReplaceMatches(this.event.id, nextMatches);
-        }
-      } catch (err) {
-        this.isSyncing = false;
-        this.setToast(`Database error: ${err.message}`);
-        return;
-      } finally {
-        this.isSyncing = false;
-      }
-    }
-
     this.staff = nextStaff;
     this.matches = nextMatches;
     await this.log(actionSummary);
@@ -1285,13 +1289,33 @@ export const store = {
   },
 
   async removeStaff(staffId) {
-    if (!this.requireAdmin()) return;
+    if (!this.requireConsoleAccess()) return;
     if (this.staff.length <= 3) {
       this.setToast("Minimum 3 participants required for non-reciprocal matching.");
       return;
     }
     const member = this.staff.find((s) => s.id === staffId);
     if (!member) return;
+
+    if (this.storageMode === "supabase") {
+      try {
+        this.isSyncing = true;
+        await dbConsoleRemoveStaff(this.event.id, staffId);
+        await this.refreshFromSupabase();
+      } catch (err) {
+        this.isSyncing = false;
+        this.setToast(`Database error: ${err.message}`);
+        return;
+      } finally {
+        this.isSyncing = false;
+      }
+      if (this.currentUserId === staffId) {
+        this.currentUserId = "";
+      }
+      this.closeModal();
+      this.setToast(`Removed ${member.fullName} and stitched the chain.`);
+      return;
+    }
 
     const remainingLocks = this.lockedPairs.filter(
       (lp) => lp.giverId !== staffId && lp.receiverId !== staffId
@@ -1310,19 +1334,6 @@ export const store = {
     } catch (err) {
       this.setToast(err.message);
       return;
-    }
-
-    if (this.storageMode === "supabase") {
-      try {
-        this.isSyncing = true;
-        await dbRemoveStaffAndStitch(this.event.id, staffId, nextMatches);
-      } catch (err) {
-        this.isSyncing = false;
-        this.setToast(`Database error: ${err.message}`);
-        return;
-      } finally {
-        this.isSyncing = false;
-      }
     }
 
     this.matches = nextMatches;

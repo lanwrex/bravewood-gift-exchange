@@ -431,6 +431,25 @@ export async function dbDeleteStaff(staffId) {
   if (error) throw error;
 }
 
+export async function dbConsoleAddStaff(eventId, member) {
+  const { error } = await supabase.rpc("console_add_staff", {
+    p_event_id: eventId,
+    p_staff_id: member.id,
+    p_full_name: member.fullName,
+    p_department: member.department || "General",
+    p_work_mode: member.workMode || "onsite",
+  });
+  if (error) throw error;
+}
+
+export async function dbConsoleRemoveStaff(eventId, staffId) {
+  const { error } = await supabase.rpc("console_remove_staff", {
+    p_event_id: eventId,
+    p_staff_id: staffId,
+  });
+  if (error) throw error;
+}
+
 export async function dbRemoveStaffAndStitch(eventId, staffId, nextMatches) {
   const payload = nextMatches.map((m) => ({
     id: m.id,

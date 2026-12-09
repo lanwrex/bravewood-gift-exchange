@@ -120,7 +120,12 @@ function render() {
   bindEvents();
 
   // Restore focus for search inputs
-  if (activeElementId && (activeElementId === "staff-search-input" || activeElementId === "admin-search-input")) {
+  if (
+    activeElementId &&
+    (activeElementId === "staff-search-input" ||
+      activeElementId === "admin-search-input" ||
+      activeElementId === "hr-staff-search-input")
+  ) {
     const el = document.getElementById(activeElementId);
     if (el) {
       el.focus();
@@ -146,6 +151,9 @@ function bindEvents() {
   document.getElementById("admin-status-filter")?.addEventListener("change", (e) => {
     store.updateFilter("adminStatus", e.target.value);
   });
+  document.getElementById("hr-staff-search-input")?.addEventListener("input", (e) => {
+    store.updateFilter("hrStaffSearch", e.target.value);
+  });
 
   // Forms
   document.getElementById("confirm-received-form")?.addEventListener("submit", async (e) => {
@@ -160,10 +168,16 @@ function bindEvents() {
     await store.confirmReceived(form.dataset.matchId, String(fd.get("thankYouNote") || ""));
   });
 
-  document.getElementById("add-staff-form")?.addEventListener("submit", (e) => {
+  document.getElementById("add-staff-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const fd = new FormData(e.target);
-    store.addSingleStaff({
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Adding...";
+    }
+    await store.addSingleStaff({
       fullName: fd.get("fullName"),
       department: fd.get("department"),
       workMode: fd.get("workMode"),
