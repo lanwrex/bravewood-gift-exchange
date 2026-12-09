@@ -1,7 +1,16 @@
 node_modules/
 dist/
+
+# Environment & secret files (never commit keys or passwords)
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+
+# Real employee rosters & spreadsheets (keep local only)
+data/bravewood_staff.csv
+*.xlsx
+*.xls
+
+# Logs & OS artifacts
 *.log
 .DS_Store
