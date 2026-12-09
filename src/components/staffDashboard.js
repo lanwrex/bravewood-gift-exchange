@@ -258,9 +258,9 @@ export function renderStaffDashboard(store) {
               </button>
               <span
                 id="jingle-music-label"
-                class="font-mono text-[10px] uppercase tracking-eyebrow text-ink-600 mt-1"
+                class="font-mono text-[10px] uppercase tracking-eyebrow text-ink-600 mt-1 text-center max-w-[9rem] leading-tight"
               >
-                ${store.musicMuted ? "🔇 Music Off" : "♪ Jingle Bells"}
+                ${store.musicMuted ? "🔇 Music Off" : `♪ ${escapeHtml(store.currentSongTitle || "Jingle Bells")}`}
               </span>
             </div>
           </div>

@@ -147,6 +147,7 @@ export const store = {
   ],
   toast: null,
   musicMuted: false,
+  currentSongTitle: "Jingle Bells",
   modal: null, // null | 'confirm-received' | 'upload-csv' | 'add-staff' | 'remove-staff' | 'change-password'
   pendingRemoveStaffId: "",
 

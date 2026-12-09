@@ -1,10 +1,19 @@
 /**
- * Gentle, low-volume Web Audio "Jingle Bells" music-box player.
+ * Gentle, low-volume Web Audio Christmas music-box playlist player.
+ * Cycles automatically through:
+ *   1. Jingle Bells
+ *   2. We Wish You a Merry Christmas
+ *   3. Deck the Halls
+ *   4. O Christmas Tree (O Tannenbaum)
+ *
  * Attempts autoplay on load and seamlessly unlocks on the first user gesture
  * if the browser suspends AudioContext before interaction.
  */
 
 const NOTE_FREQ = {
+  G4: 392.0,
+  A4: 440.0,
+  B4: 493.88,
   C5: 523.25,
   D5: 587.33,
   E5: 659.25,
@@ -15,30 +24,105 @@ const NOTE_FREQ = {
   C6: 1046.5,
 };
 
-// Classic Jingle Bells chorus: [note, beats] (1 beat ≈ 0.36s, cozy music-box tempo)
-const JINGLE_BELLS_MELODY = [
-  // Jingle bells, jingle bells, jingle all the way
-  ["E5", 1], ["E5", 1], ["E5", 2],
-  ["E5", 1], ["E5", 1], ["E5", 2],
-  ["E5", 1], ["G5", 1], ["C5", 1.5], ["D5", 0.5], ["E5", 4],
-  // Oh what fun it is to ride in a one-horse open sleigh
-  ["F5", 1], ["F5", 1], ["F5", 1.5], ["F5", 0.5],
-  ["F5", 1], ["E5", 1], ["E5", 1], ["E5", 0.5], ["E5", 0.5],
-  ["E5", 1], ["D5", 1], ["D5", 1], ["E5", 1], ["D5", 2], ["G5", 2],
-  // Jingle bells, jingle bells, jingle all the way
-  ["E5", 1], ["E5", 1], ["E5", 2],
-  ["E5", 1], ["E5", 1], ["E5", 2],
-  ["E5", 1], ["G5", 1], ["C5", 1.5], ["D5", 0.5], ["E5", 4],
-  // Oh what fun it is to ride in a one-horse open sleigh!
-  ["F5", 1], ["F5", 1], ["F5", 1.5], ["F5", 0.5],
-  ["F5", 1], ["E5", 1], ["E5", 1], ["E5", 0.5], ["E5", 0.5],
-  ["G5", 1], ["G5", 1], ["F5", 1], ["D5", 1], ["C5", 4],
-  // Gentle rest before looping
-  [null, 4],
+export const CHRISTMAS_PLAYLIST = [
+  {
+    id: "jingle-bells",
+    title: "Jingle Bells",
+    beatSec: 0.34,
+    notes: [
+      ["E5", 1], ["E5", 1], ["E5", 2],
+      ["E5", 1], ["E5", 1], ["E5", 2],
+      ["E5", 1], ["G5", 1], ["C5", 1.5], ["D5", 0.5], ["E5", 4],
+      ["F5", 1], ["F5", 1], ["F5", 1.5], ["F5", 0.5],
+      ["F5", 1], ["E5", 1], ["E5", 1], ["E5", 0.5], ["E5", 0.5],
+      ["E5", 1], ["D5", 1], ["D5", 1], ["E5", 1], ["D5", 2], ["G5", 2],
+      ["E5", 1], ["E5", 1], ["E5", 2],
+      ["E5", 1], ["E5", 1], ["E5", 2],
+      ["E5", 1], ["G5", 1], ["C5", 1.5], ["D5", 0.5], ["E5", 4],
+      ["F5", 1], ["F5", 1], ["F5", 1.5], ["F5", 0.5],
+      ["F5", 1], ["E5", 1], ["E5", 1], ["E5", 0.5], ["E5", 0.5],
+      ["G5", 1], ["G5", 1], ["F5", 1], ["D5", 1], ["C5", 4],
+      [null, 4],
+    ],
+  },
+  {
+    id: "we-wish-you",
+    title: "We Wish You a Merry Christmas",
+    beatSec: 0.34,
+    notes: [
+      ["G4", 1],
+      ["C5", 1], ["C5", 0.5], ["D5", 0.5], ["C5", 0.5], ["B4", 0.5],
+      ["A4", 1], ["A4", 1], ["A4", 1],
+      ["D5", 1], ["D5", 0.5], ["E5", 0.5], ["D5", 0.5], ["C5", 0.5],
+      ["B4", 1], ["G4", 1], ["G4", 1],
+      ["E5", 1], ["E5", 0.5], ["F5", 0.5], ["E5", 0.5], ["D5", 0.5],
+      ["C5", 1], ["A4", 1], ["G4", 0.5], ["G4", 0.5],
+      ["A4", 1], ["D5", 1], ["B4", 1],
+      ["C5", 2], ["G4", 1],
+      ["C5", 1], ["C5", 1], ["C5", 1],
+      ["B4", 2], ["B4", 1],
+      ["C5", 1], ["B4", 1], ["A4", 1],
+      ["G4", 2], ["D5", 1],
+      ["E5", 1], ["D5", 1], ["C5", 1],
+      ["G5", 1], ["G4", 1], ["G4", 0.5], ["G4", 0.5],
+      ["A4", 1], ["D5", 1], ["B4", 1],
+      ["C5", 3],
+      [null, 4],
+    ],
+  },
+  {
+    id: "deck-the-halls",
+    title: "Deck the Halls",
+    beatSec: 0.3,
+    notes: [
+      ["G5", 1.5], ["F5", 0.5], ["E5", 1], ["D5", 1],
+      ["C5", 1], ["D5", 1], ["E5", 1], ["C5", 1],
+      ["D5", 0.5], ["E5", 0.5], ["F5", 0.5], ["D5", 0.5], ["E5", 1.5], ["D5", 0.5],
+      ["C5", 1], ["B4", 1], ["C5", 2],
+      ["G5", 1.5], ["F5", 0.5], ["E5", 1], ["D5", 1],
+      ["C5", 1], ["D5", 1], ["E5", 1], ["C5", 1],
+      ["D5", 0.5], ["E5", 0.5], ["F5", 0.5], ["D5", 0.5], ["E5", 1.5], ["D5", 0.5],
+      ["C5", 1], ["B4", 1], ["C5", 2],
+      ["D5", 1.5], ["E5", 0.5], ["F5", 1], ["D5", 1],
+      ["E5", 1.5], ["F5", 0.5], ["G5", 1], ["D5", 1],
+      ["E5", 0.5], ["F5", 0.5], ["G5", 1], ["A5", 0.5], ["B5", 0.5], ["C6", 1],
+      ["B5", 1], ["A5", 1], ["G5", 2],
+      ["G5", 1.5], ["F5", 0.5], ["E5", 1], ["D5", 1],
+      ["C5", 1], ["D5", 1], ["E5", 1], ["C5", 1],
+      ["A5", 0.5], ["A5", 0.5], ["A5", 0.5], ["A5", 0.5], ["G5", 1.5], ["F5", 0.5],
+      ["E5", 1], ["D5", 1], ["C5", 2],
+      [null, 4],
+    ],
+  },
+  {
+    id: "o-christmas-tree",
+    title: "O Christmas Tree",
+    beatSec: 0.38,
+    notes: [
+      ["G4", 1],
+      ["C5", 0.75], ["C5", 0.25], ["C5", 1], ["D5", 1],
+      ["E5", 0.75], ["E5", 0.25], ["E5", 1.5], ["E5", 0.5],
+      ["D5", 0.5], ["E5", 0.5], ["F5", 1], ["B4", 1],
+      ["D5", 1], ["C5", 1], ["G4", 1],
+      ["C5", 0.75], ["C5", 0.25], ["C5", 1], ["D5", 1],
+      ["E5", 0.75], ["E5", 0.25], ["E5", 1.5], ["E5", 0.5],
+      ["D5", 0.5], ["E5", 0.5], ["F5", 1], ["B4", 1],
+      ["D5", 1], ["C5", 2],
+      ["G5", 0.5], ["G5", 0.5],
+      ["E5", 1], ["A5", 1], ["G5", 0.5], ["G5", 0.5],
+      ["F5", 1], ["F5", 1], ["F5", 0.5], ["F5", 0.5],
+      ["D5", 1], ["G5", 1], ["F5", 0.5], ["F5", 0.5],
+      ["E5", 1], ["E5", 1], ["G4", 1],
+      ["C5", 0.75], ["C5", 0.25], ["C5", 1], ["D5", 1],
+      ["E5", 0.75], ["E5", 0.25], ["E5", 1.5], ["E5", 0.5],
+      ["D5", 0.5], ["E5", 0.5], ["F5", 1], ["B4", 1],
+      ["D5", 1], ["C5", 3],
+      [null, 4],
+    ],
+  },
 ];
 
-const BEAT_SEC = 0.35;
-const MASTER_VOLUME = 0.0416; // +30% volume from 0.032 (cozy low background volume)
+const MASTER_VOLUME = 0.0416; // +30% cozy background volume
 
 class JingleMusicPlayer {
   constructor() {
@@ -46,6 +130,7 @@ class JingleMusicPlayer {
     this.masterGain = null;
     this.muted = false;
     this.isPlaying = false;
+    this.songIndex = 0;
     this.stepIndex = 0;
     this.timer = null;
     this.listeners = new Set();
@@ -61,10 +146,16 @@ class JingleMusicPlayer {
     this.listeners.forEach((fn) => fn(this.getState()));
   }
 
+  getCurrentSong() {
+    return CHRISTMAS_PLAYLIST[this.songIndex] || CHRISTMAS_PLAYLIST[0];
+  }
+
   getState() {
     return {
       isPlaying: this.isPlaying && !this.muted,
       muted: this.muted,
+      songTitle: this.getCurrentSong().title,
+      songIndex: this.songIndex,
     };
   }
 
@@ -119,14 +210,21 @@ class JingleMusicPlayer {
     if (!this.isPlaying || this.muted) return;
     if (!this.ctx || this.ctx.state !== "running") return;
 
-    const [noteName, beats] = JINGLE_BELLS_MELODY[this.stepIndex];
-    const durationSec = beats * BEAT_SEC;
+    const song = this.getCurrentSong();
+    const [noteName, beats] = song.notes[this.stepIndex];
+    const durationSec = beats * song.beatSec;
 
     if (noteName && NOTE_FREQ[noteName]) {
       this.playNote(NOTE_FREQ[noteName], durationSec);
     }
 
-    this.stepIndex = (this.stepIndex + 1) % JINGLE_BELLS_MELODY.length;
+    this.stepIndex += 1;
+    if (this.stepIndex >= song.notes.length) {
+      this.stepIndex = 0;
+      this.songIndex = (this.songIndex + 1) % CHRISTMAS_PLAYLIST.length;
+      this.emit();
+    }
+
     this.timer = setTimeout(() => this.scheduleNext(), durationSec * 1000);
   }
 

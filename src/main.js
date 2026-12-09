@@ -408,6 +408,24 @@ window.addEventListener("popstate", () => {
   store.handlePopState();
 });
 
+jinglePlayer.subscribe((musicState) => {
+  store.musicMuted = musicState.muted;
+  store.currentSongTitle = musicState.songTitle;
+  const label = document.getElementById("jingle-music-label");
+  if (label) {
+    label.textContent = musicState.muted ? "🔇 Music Off" : `♪ ${musicState.songTitle}`;
+  }
+});
+
+jinglePlayer.subscribe((musicState) => {
+  store.musicMuted = musicState.muted;
+  store.currentSongTitle = musicState.songTitle;
+  const label = document.getElementById("jingle-music-label");
+  if (label) {
+    label.textContent = musicState.muted ? "🔇 Music Off" : `♪ ${musicState.songTitle}`;
+  }
+});
+
 store.subscribe((s) => {
   render();
   if (s.route === "staff" && !s.musicMuted) {
