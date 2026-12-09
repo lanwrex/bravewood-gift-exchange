@@ -21,9 +21,13 @@ function render() {
       <header class="sticky top-0 z-30 bg-ink-50/85 backdrop-blur-md border-b hairline-rule">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
           <a href="/" data-action="navigate" data-path="/" class="flex items-center gap-3">
-            <span class="w-2.5 h-2.5 bg-ember-600 inline-block"></span>
-            <span class="font-display text-lg font-semibold tracking-editorial text-ink-900">
-              Bravewood Gift Exchange
+            <img
+              src="/images/bravewood-logo.png"
+              alt="Bravewood"
+              class="h-8 sm:h-9 w-auto object-contain"
+            />
+            <span class="hidden sm:inline font-mono text-[11px] uppercase tracking-eyebrow text-ink-500 border-l hairline-rule pl-3">
+              Gift Exchange
             </span>
           </a>
 

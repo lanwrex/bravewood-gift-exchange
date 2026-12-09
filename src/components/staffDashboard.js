@@ -229,12 +229,10 @@ export function renderStaffDashboard(store) {
               </div>
 
               <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-semibold text-ink-900 leading-tightish tracking-editorial mb-4">
-                One festive circle. Every colleague gifted this Christmas.
+                Brave Trybers' Open Santa Funfare!
               </h1>
               <p class="text-ink-700 text-base sm:text-lg max-w-3xl mb-7">
-                Season's greetings at Bravewood! Everyone gives one gift and receives one gift with zero two-way loops.
-                There is <span class="font-semibold text-ink-900">no budget cap</span>, and gifts will be exchanged
-                in the office on <span class="font-mono font-semibold text-ink-900">${escapeHtml(store.event.exchangeDate)}</span>.
+                The season of giving is here, and so is the mystery! A thoughtful gift from a wonderful colleague adds an extra sprinkle of magic to the Christmas season. Who'll be your Secret Santa?
               </p>
 
               <div class="flex flex-wrap items-center gap-3">
