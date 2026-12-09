@@ -1,0 +1,318 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    line-height: 1.65;
+    letter-spacing: -0.005em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-feature-settings: "ss01" on, "liga" on;
+  }
+}
+
+/* Asymmetric Hero Grid: content in col 2, visual ledger bleeds 2 / -1 on desktop */
+.editorial-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .editorial-hero-grid {
+    grid-template-columns: minmax(2rem, 1fr) minmax(0, 38rem) minmax(0, 1fr);
+    gap: 0;
+  }
+  .hero-copy-track {
+    grid-column: 2 / 3;
+    padding-right: 3rem;
+  }
+  .hero-visual-track {
+    grid-column: 3 / -1;
+  }
+}
+
+.hairline-rule {
+  border-color: #dad5c7;
+}
+
+/* ============================================================================
+   CHRISTMAS EXCHANGE MOTION & FESTIVE ACCENTS
+   ============================================================================ */
+
+/* Subtle holiday garland ribbon along the top of the Staff Hero */
+.xmas-garland-bar {
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    #3a4f2f 0px,
+    #3a4f2f 36px,
+    #d4a33a 36px,
+    #d4a33a 42px,
+    #c45530 42px,
+    #c45530 78px,
+    #d4a33a 78px,
+    #d4a33a 84px
+  );
+}
+
+/* Translucent Christmas Office Background Layer */
+.xmas-office-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("/images/office-xmas-bg.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 0.58;
+}
+
+.xmas-office-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(246, 245, 241, 0.14) 0%,
+    rgba(246, 245, 241, 0.22) 55%,
+    rgba(246, 245, 241, 0.34) 100%
+  );
+}
+
+.xmas-hero-surface {
+  background: transparent;
+}
+
+/* Animated Jingle Bells */
+.jingle-bell-trigger {
+  cursor: pointer;
+  transition: transform 180ms ease;
+}
+.jingle-bell-trigger:hover {
+  transform: scale(1.06);
+}
+.jingle-bell-trigger:active {
+  transform: scale(0.97);
+}
+
+.jingle-bell-group {
+  transform-origin: 48px 18px;
+  animation: jingle-pendulum 3.6s ease-in-out infinite;
+}
+
+.jingle-bell-trigger:hover .jingle-bell-group,
+.jingle-bell-trigger.is-ringing .jingle-bell-group {
+  animation: jingle-burst 0.72s ease-in-out infinite;
+}
+
+.jingle-bell-left {
+  transform-origin: 40px 26px;
+  animation: bell-chime-left 3.6s ease-in-out infinite;
+}
+
+.jingle-bell-right {
+  transform-origin: 56px 26px;
+  animation: bell-chime-right 3.6s ease-in-out infinite;
+}
+
+.jingle-clapper {
+  transform-origin: center top;
+  animation: clapper-swing 3.6s ease-in-out infinite;
+}
+
+.jingle-wave {
+  opacity: 0;
+  animation: chime-wave 3.6s ease-out infinite;
+}
+
+.jingle-bell-trigger:hover .jingle-wave,
+.jingle-bell-trigger.is-ringing .jingle-wave {
+  animation: chime-wave-fast 0.72s ease-out infinite;
+}
+
+.xmas-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparkle-twinkle 2.8s ease-in-out infinite;
+}
+.xmas-sparkle-delay {
+  animation-delay: 1.2s;
+}
+
+.mini-bell-swing {
+  display: inline-block;
+  transform-origin: 50% 15%;
+  animation: mini-jingle 3.2s ease-in-out infinite;
+}
+
+@keyframes jingle-pendulum {
+  0%, 100% { transform: rotate(0deg); }
+  8% { transform: rotate(11deg); }
+  16% { transform: rotate(-10deg); }
+  23% { transform: rotate(8deg); }
+  30% { transform: rotate(-6deg); }
+  37% { transform: rotate(3deg); }
+  44%, 82% { transform: rotate(0deg); }
+  88% { transform: rotate(5deg); }
+  94% { transform: rotate(-4deg); }
+}
+
+@keyframes jingle-burst {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(15deg); }
+  32% { transform: rotate(-14deg); }
+  50% { transform: rotate(12deg); }
+  68% { transform: rotate(-10deg); }
+  84% { transform: rotate(6deg); }
+}
+
+@keyframes bell-chime-left {
+  0%, 100% { transform: rotate(-6deg); }
+  10% { transform: rotate(-14deg); }
+  20% { transform: rotate(2deg); }
+  30% { transform: rotate(-10deg); }
+  42%, 100% { transform: rotate(-6deg); }
+}
+
+@keyframes bell-chime-right {
+  0%, 100% { transform: rotate(6deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-2deg); }
+  30% { transform: rotate(10deg); }
+  42%, 100% { transform: rotate(6deg); }
+}
+
+@keyframes clapper-swing {
+  0%, 100% { transform: translateX(0px); }
+  10% { transform: translateX(-2px); }
+  18% { transform: translateX(2.2px); }
+  26% { transform: translateX(-1.5px); }
+  35% { transform: translateX(1px); }
+  44%, 100% { transform: translateX(0px); }
+}
+
+@keyframes chime-wave {
+  0%, 5% { opacity: 0; transform: scale(0.85); }
+  14% { opacity: 0.9; transform: scale(1); }
+  36% { opacity: 0; transform: scale(1.15); }
+  100% { opacity: 0; }
+}
+
+@keyframes chime-wave-fast {
+  0% { opacity: 0; transform: scale(0.85); }
+  35% { opacity: 0.95; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.18); }
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(22deg); }
+}
+
+@keyframes mini-jingle {
+  0%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-12deg); }
+  30% { transform: rotate(8deg); }
+  40%, 100% { transform: rotate(0deg); }
+}
+
+/* Full-Viewport Visible Christmas Snowfall & Holiday Flakes */
+.xmas-snow-overlay {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.xmas-flake-wrap {
+  position: fixed;
+  top: -3rem;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  animation: xmas-fall-full linear infinite;
+}
+
+.xmas-flake-glyph {
+  display: inline-block;
+  line-height: 1;
+  text-shadow:
+    0 2px 6px rgba(26, 24, 20, 0.24),
+    0 0 10px rgba(255, 255, 255, 0.85);
+  animation: xmas-sway ease-in-out infinite alternate;
+}
+
+.xmas-flake-frost {
+  color: #4f7fa3;
+}
+
+.xmas-flake-ice {
+  color: #2f5d80;
+}
+
+.xmas-flake-gold {
+  color: #c8911e;
+}
+
+.xmas-flake-crimson {
+  color: #c45530;
+}
+
+.xmas-flake-pine {
+  color: #3a4f2f;
+}
+
+@keyframes xmas-fall-full {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--flake-opacity, 0.9);
+  }
+  88% {
+    opacity: var(--flake-opacity, 0.85);
+  }
+  100% {
+    transform: translate3d(var(--drift, 40px), 112vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes xmas-sway {
+  0% {
+    transform: translateX(calc(var(--sway, 18px) * -1)) rotate(-25deg);
+  }
+  100% {
+    transform: translateX(var(--sway, 18px)) rotate(35deg);
+  }
+}
+
+/* Festive holly accent card corner */
+.xmas-pine-rule {
+  border-top: 3px solid #3a4f2f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jingle-bell-group,
+  .jingle-bell-left,
+  .jingle-bell-right,
+  .jingle-clapper,
+  .jingle-wave,
+  .xmas-sparkle,
+  .mini-bell-swing,
+  .xmas-flake-wrap,
+  .xmas-flake-glyph {
+    animation: none !important;
+  }
+  .xmas-snow-overlay {
+    display: none;
+  }
+}

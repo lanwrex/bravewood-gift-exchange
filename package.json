@@ -1,0 +1,22 @@
+{
+  "name": "bravewood-gift-exchange",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Bravewood Gift Exchange — Staff, HR & Admin Dashboards",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "db:seed": "node scripts/seed-supabase.mjs"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "vite": "^5.4.10"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0"
+  }
+}
