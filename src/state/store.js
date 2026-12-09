@@ -146,6 +146,7 @@ export const store = {
     { id: "log-2", timestamp: "Dec 8, 5:00 PM", actor: "Admin", action: "Sent reminder to Tunde Bakare (Pending match)." },
   ],
   toast: null,
+  musicMuted: false,
   modal: null, // null | 'confirm-received' | 'upload-csv' | 'add-staff' | 'remove-staff' | 'change-password'
   pendingRemoveStaffId: "",
 

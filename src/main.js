@@ -6,34 +6,9 @@ import { renderHrDashboard } from "./components/hrDashboard.js";
 import { renderPortalLogin } from "./components/adminLogin.js";
 import { renderModal, renderCsvPreview } from "./components/modals.js";
 import { parseStaffCSV, exportMatchesToCSV, downloadTextFile } from "./utils/csv.js";
+import { jinglePlayer } from "./utils/jinglePlayer.js";
 
 let pendingCsvRows = [];
-
-function playJingleChime() {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const now = ctx.currentTime;
-    // Soft holiday bell triad (E6, G#6, B6)
-    [1318.5, 1661.2, 1975.5].forEach((freq, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(freq, now + idx * 0.085);
-      gain.gain.setValueAtTime(0.001, now + idx * 0.085);
-      gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.085 + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.085 + 0.55);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + idx * 0.085);
-      osc.stop(now + idx * 0.085 + 0.6);
-    });
-    setTimeout(() => ctx.close().catch(() => {}), 1000);
-  } catch {
-    // Audio playback optional
-  }
-}
 
 function render() {
   const app = document.getElementById("app");
@@ -283,10 +258,14 @@ document.addEventListener("click", (e) => {
       store.setView(btn.dataset.view);
       break;
     case "ring-jingle-bell": {
-      btn.classList.add("is-ringing");
-      playJingleChime();
-      clearTimeout(btn._ringTimer);
-      btn._ringTimer = setTimeout(() => btn.classList.remove("is-ringing"), 1400);
+      const state = jinglePlayer.toggleMute();
+      store.musicMuted = state.muted;
+      if (!state.muted) {
+        btn.classList.add("is-ringing");
+        clearTimeout(btn._ringTimer);
+        btn._ringTimer = setTimeout(() => btn.classList.remove("is-ringing"), 1400);
+      }
+      store.notify();
       break;
     }
     case "select-staff-dossier": {
@@ -425,6 +404,14 @@ window.addEventListener("popstate", () => {
   store.handlePopState();
 });
 
-store.subscribe(render);
+store.subscribe((s) => {
+  render();
+  if (s.route === "staff" && !s.musicMuted) {
+    jinglePlayer.start();
+  } else if (s.route !== "staff") {
+    jinglePlayer.pause();
+  }
+});
 render();
 store.init();
+jinglePlayer.initAutoplay();

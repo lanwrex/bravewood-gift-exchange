@@ -252,14 +252,17 @@ export function renderStaffDashboard(store) {
                 type="button"
                 id="xmas-jingle-bell"
                 data-action="ring-jingle-bell"
-                title="Click to ring the jingle bells!"
-                aria-label="Ring Christmas jingle bells"
+                title="Click to toggle Christmas Jingle Bells music"
+                aria-label="Toggle Jingle Bells music"
                 class="jingle-bell-trigger focus:outline-none p-2"
               >
                 ${renderJingleBellSvg()}
               </button>
-              <span class="font-mono text-[10px] uppercase tracking-eyebrow text-ink-500 mt-1">
-                Tap to Ring
+              <span
+                id="jingle-music-label"
+                class="font-mono text-[10px] uppercase tracking-eyebrow text-ink-600 mt-1"
+              >
+                ${store.musicMuted ? "🔇 Music Off" : "♪ Jingle Bells"}
               </span>
             </div>
           </div>
@@ -270,8 +273,8 @@ export function renderStaffDashboard(store) {
     <!-- 1. FULL-BLEED OPEN EXCHANGE DIRECTORY WITH SEARCH (AHEAD OF PERSONAL SESSION) -->
     <section id="open-directory" class="bg-ink-100/86 backdrop-blur-md border-b hairline-rule py-14">
       <div class="max-w-6xl mx-auto px-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-          <div>
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+          <div class="min-w-0">
             <p class="font-mono text-xs uppercase tracking-eyebrow text-ember-600">Open Exchange Board</p>
             <h2 class="font-display text-3xl font-semibold text-ink-900 tracking-editorial mt-1">
               All Staff Pairings &amp; Status
@@ -281,27 +284,29 @@ export function renderStaffDashboard(store) {
             </p>
           </div>
 
-          <!-- Search & Filters -->
-          <div class="flex flex-wrap items-center gap-3">
+          <!-- Search & Filters (single horizontal row on tablet/desktop) -->
+          <div class="flex flex-nowrap items-center gap-2 shrink-0 overflow-x-auto pb-1 sm:pb-0">
             <input
               type="search"
               id="staff-search-input"
               value="${escapeHtml(store.filters.staffSearch)}"
               placeholder="Search your name or department..."
-              class="w-full sm:w-64 px-3.5 py-2 bg-white border border-ink-300 text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none focus:border-ink-900"
+              class="w-44 sm:w-56 px-3 py-2 bg-white border border-ink-300 text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none focus:border-ink-900 shrink-0"
             />
             <select
               id="staff-status-filter"
-              class="px-3 py-2 bg-white border border-ink-300 text-sm text-ink-800 focus:outline-none focus:border-ink-900"
+              aria-label="Filter by status"
+              class="px-2.5 py-2 bg-white border border-ink-300 text-sm text-ink-800 focus:outline-none focus:border-ink-900 shrink-0"
             >
-              <option value="all" ${store.filters.staffStatus === "all" ? "selected" : ""}>All Statuses</option>
+              <option value="all" ${store.filters.staffStatus === "all" ? "selected" : ""}>Status</option>
               <option value="pending" ${store.filters.staffStatus === "pending" ? "selected" : ""}>Pending</option>
               <option value="sent" ${store.filters.staffStatus === "sent" ? "selected" : ""}>Sent</option>
               <option value="received" ${store.filters.staffStatus === "received" ? "selected" : ""}>Received</option>
             </select>
             <select
               id="staff-dept-filter"
-              class="px-3 py-2 bg-white border border-ink-300 text-sm text-ink-800 focus:outline-none focus:border-ink-900"
+              aria-label="Filter by department"
+              class="max-w-[11.5rem] px-2.5 py-2 bg-white border border-ink-300 text-sm text-ink-800 focus:outline-none focus:border-ink-900 shrink-0"
             >
               <option value="all" ${store.filters.staffDept === "all" ? "selected" : ""}>All Departments</option>
               ${departments
