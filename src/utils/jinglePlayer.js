@@ -122,7 +122,7 @@ export const CHRISTMAS_PLAYLIST = [
   },
 ];
 
-const MASTER_VOLUME = 0.0416; // +30% cozy background volume
+const MASTER_VOLUME = 0.0666; // +60% volume from 0.0416
 
 class JingleMusicPlayer {
   constructor() {
