@@ -226,7 +226,7 @@ export function renderStaffDashboard(store) {
                 Brave Trybers' Open Santa Funfare!
               </h1>
               <p class="text-ink-700 text-base sm:text-lg max-w-3xl mb-7">
-                The season of giving is here, and so is the mystery! A thoughtful gift from a wonderful colleague adds an extra sprinkle of magic to the Christmas season. Who'll be your Secret Santa?
+                The season of giving is here, and so is the mystery! A thoughtful gift from a wonderful colleague adds an extra sprinkle of magic to the Christmas season. Who'll be your Santa?
               </p>
 
               <div class="flex flex-wrap items-center gap-3">
