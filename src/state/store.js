@@ -123,6 +123,7 @@ export const store = {
   isLoading: isSupabaseConfigured,
   isSyncing: false,
   loadError: null,
+  rerollDisabled: true, // Preserves existing pairings until further notice
 
   view: "staff", // 'staff' | 'admin' (kept in sync with route)
   route: "staff", // 'staff' | 'login' | 'admin'
@@ -1027,6 +1028,10 @@ export const store = {
 
   async applyRulesAndReroll() {
     if (!this.requireAdmin()) return;
+    if (this.rerollDisabled) {
+      this.setToast("Re-roll is currently disabled to preserve existing pairings.");
+      return;
+    }
     let nextMatches;
     try {
       nextMatches = generateMatches(this.staff, this.getMatchingOptions());
@@ -1061,6 +1066,10 @@ export const store = {
 
   async rerollMatches() {
     if (!this.requireAdmin()) return;
+    if (this.rerollDisabled) {
+      this.setToast("Re-roll is currently disabled to preserve existing pairings.");
+      return;
+    }
 
     let nextMatches;
     try {
@@ -1382,6 +1391,10 @@ export const store = {
     }
 
     if (mode === "replace") {
+      if (this.rerollDisabled) {
+        this.setToast("Roster replace & re-roll is currently disabled to preserve existing pairings.");
+        return;
+      }
       if (parsedRows.length < 3) {
         this.setToast("Upload at least 3 staff members to generate valid matches.");
         return;

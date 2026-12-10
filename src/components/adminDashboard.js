@@ -132,9 +132,15 @@ export function renderAdminDashboard(store) {
             </button>
             <button
               data-action="reroll-matches"
-              class="px-4 py-2.5 border border-ink-300 bg-white text-ink-800 text-sm font-medium hover:border-ink-900 transition-colors"
+              ${store.rerollDisabled ? "disabled" : ""}
+              title="${store.rerollDisabled ? "Re-roll is disabled to preserve existing pairings" : "Generate fresh matches"}"
+              class="px-4 py-2.5 border border-ink-300 bg-white text-ink-800 text-sm font-medium transition-colors ${
+                store.rerollDisabled
+                  ? "opacity-45 cursor-not-allowed"
+                  : "hover:border-ink-900"
+              }"
             >
-              ↻ Re-roll Matches
+              ${store.rerollDisabled ? "🔒 Re-roll Disabled" : "↻ Re-roll Matches"}
             </button>
           `
               : ""
@@ -198,9 +204,15 @@ export function renderAdminDashboard(store) {
                   </span>
                   <button
                     data-action="apply-rules-reroll"
-                    class="px-4 py-2 bg-ember-600 text-white text-xs font-mono uppercase tracking-wider hover:bg-ember-700 transition-colors"
+                    ${store.rerollDisabled ? "disabled" : ""}
+                    title="${store.rerollDisabled ? "Re-roll is disabled to preserve existing pairings" : "Apply rules and re-roll matches"}"
+                    class="px-4 py-2 bg-ember-600 text-white text-xs font-mono uppercase tracking-wider transition-colors ${
+                      store.rerollDisabled
+                        ? "opacity-45 cursor-not-allowed"
+                        : "hover:bg-ember-700"
+                    }"
                   >
-                    ↻ Apply Rules &amp; Re-roll
+                    ${store.rerollDisabled ? "🔒 Re-roll Disabled" : "↻ Apply Rules &amp; Re-roll"}
                   </button>
                 `
                 : totalRules > 0

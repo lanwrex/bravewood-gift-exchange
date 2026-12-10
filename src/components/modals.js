@@ -168,8 +168,16 @@ export function renderModal(store, csvPreviewRows = []) {
           <button type="button" data-action="import-csv-append" class="px-4 py-2 border border-ink-900 text-ink-900 text-sm font-medium hover:bg-ink-100">
             Append to Roster
           </button>
-          <button type="button" data-action="import-csv-replace" class="px-4 py-2 bg-ember-600 text-white text-sm font-medium hover:bg-ember-700">
-            Replace Roster & Generate Matches
+          <button
+            type="button"
+            data-action="import-csv-replace"
+            ${store.rerollDisabled ? "disabled" : ""}
+            title="${store.rerollDisabled ? "Disabled while existing pairings are locked" : "Replace entire roster and regenerate matches"}"
+            class="px-4 py-2 bg-ember-600 text-white text-sm font-medium transition-colors ${
+              store.rerollDisabled ? "opacity-45 cursor-not-allowed" : "hover:bg-ember-700"
+            }"
+          >
+            ${store.rerollDisabled ? "🔒 Replace Disabled" : "Replace Roster & Generate Matches"}
           </button>
         </div>
       </div>
